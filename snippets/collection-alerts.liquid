@@ -114,7 +114,11 @@
         </div>
 
         <div class="rm-alert__message">
-          {{ alert_message | escape | newline_to_br }}
+          {%- if alert.collection_message.value != blank -%}
+            {{ alert.collection_message | metafield_tag }}
+          {%- else -%}
+            {{ alert.message.value | escape | newline_to_br }}
+          {%- endif -%}
 
           {%- if alert.link_url.value != blank and alert.link_text.value != blank -%}
             <a href="{{ alert.link_url.value | escape }}" class="rm-alert__link">
