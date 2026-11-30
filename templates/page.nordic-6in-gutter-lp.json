@@ -16,11 +16,26 @@
         "desktop_image": "shopify://shop_images/nordic-6in-colors.png",
         "alt_text": "Banner image",
         "link": "",
+        "desktop_object_x": 50,
+        "desktop_object_y": 50,
+        "mobile_object_x": 50,
+        "mobile_object_y": 50,
         "desktop_height": 110,
         "mobile_height": 100,
         "object_fit": "cover",
         "border_radius": 0,
-        "loading": "lazy"
+        "loading": "lazy",
+        "logo_alt": "Logo",
+        "logo_width_desktop": 280,
+        "logo_width_mobile": 180,
+        "show_glow": false,
+        "glow_color": "white",
+        "glow_opacity": 45,
+        "glow_blur": 26,
+        "glow_height_desktop": 380,
+        "glow_width_desktop": 380,
+        "glow_height_mobile": 260,
+        "glow_width_mobile": 380
       }
     },
     "slideshow_ND6WeX": {
@@ -113,6 +128,18 @@
         "full_width": true,
         "padding_top": 40,
         "padding_bottom": 0
+      }
+    },
+    "custom_liquid_4qxAKH": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "{% render 'collection-alerts', collection: collection %}",
+        "color_scheme": "",
+        "padding_top": 2,
+        "padding_bottom": 2,
+        "padding_left": 2,
+        "padding_right": 2
       }
     },
     "multicolumn_UaHhwa": {
@@ -217,6 +244,12 @@
       "type": "main-page",
       "disabled": true,
       "settings": {
+        "content_width": "narrow",
+        "layout": "full_width",
+        "column_split": "split-50-50",
+        "show_title": true,
+        "title_tag": "h1",
+        "right_color_scheme": "",
         "padding_top": 28,
         "padding_bottom": 28
       }
@@ -253,6 +286,7 @@
     "image_only_banner_yLndVH",
     "slideshow_ND6WeX",
     "rich_text_UxBcdc",
+    "custom_liquid_4qxAKH",
     "multicolumn_UaHhwa",
     "main",
     "1746734999386cf969",
