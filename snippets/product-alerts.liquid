@@ -1,0 +1,164 @@
+
+{%- liquid
+  assign active_alerts = metaobjects.product_alerts.values
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  assign product_collection_ids = product.collections | map: 'id'
+-%}
+
+{%- capture alert_content -%}
+
+  {%- for alert in active_alerts -%}
+
+    {%- liquid
+      assign show_alert = false
+      assign date_valid = true
+      assign product_excluded = false
+      assign alert_message = alert.message.value
+
+      # Check start date
+      if alert.start_date.value != blank
+        assign start_date = alert.start_date.value | date: '%Y%m%d' | plus: 0
+
+        if today < start_date
+          assign date_valid = false
+        endif
+      endif
+
+      # Check end date
+      if alert.end_date.value != blank
+        assign end_date = alert.end_date.value | date: '%Y%m%d' | plus: 0
+
+        if today > end_date
+          assign date_valid = false
+        endif
+      endif
+
+      unless date_valid
+        continue
+      endunless
+
+      # Check excluded products
+      for excluded_product in alert.excluded_products.value
+        if excluded_product.id == product.id
+          assign product_excluded = true
+          break
+        endif
+      endfor
+
+      if product_excluded
+        continue
+      endif
+
+      # Check global product alert
+      if alert.show_on_all_products.value == true
+        assign show_alert = true
+      endif
+
+      # Check individually selected products
+      unless show_alert
+        for applicable_product in alert.product_s_applicable.value
+          if applicable_product.id == product.id
+            assign show_alert = true
+            break
+          endif
+        endfor
+      endunless
+
+      # Check selected collections
+      unless show_alert
+        for applicable_collection in alert.collection_s_applicable.value
+          if product_collection_ids contains applicable_collection.id
+            assign show_alert = true
+            break
+          endif
+        endfor
+      endunless
+
+      # Assign message type and priority
+      case alert.message_type.value
+        when 'Critical (Red)'
+          assign alert_type = 'critical'
+          assign alert_priority = 10
+        when 'Warning (Orange)'
+          assign alert_type = 'warning'
+          assign alert_priority = 20
+        when 'Information (Blue)'
+          assign alert_type = 'information'
+          assign alert_priority = 30
+        when 'Promotion (Green)'
+          assign alert_type = 'promotion'
+          assign alert_priority = 40
+        else
+          assign alert_type = 'information'
+          assign alert_priority = 30
+      endcase
+    -%}
+
+    {%- if show_alert and alert_message != blank -%}
+
+      <div
+        class="rm-alert rm-alert--{{ alert_type }}"
+        style="order: {{ alert_priority }};"
+        role="note"
+      >
+
+        <div class="rm-alert__icon" aria-hidden="true">
+
+          {%- case alert_type -%}
+
+            {%- when 'critical' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4"/>
+                <path d="M12 16h.01"/>
+              </svg>
+
+            {%- when 'warning' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+                <path d="M12 9v4"/>
+                <path d="M12 17h.01"/>
+              </svg>
+
+            {%- when 'promotion' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M20 13 11 22 2 13V2h11l7 7a3 3 0 0 1 0 4z"/>
+                <circle cx="7.5" cy="7.5" r="1"/>
+              </svg>
+
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 11v5"/>
+                <path d="M12 7h.01"/>
+              </svg>
+
+          {%- endcase -%}
+
+        </div>
+
+        <div class="rm-alert__message">
+          {{ alert_message | escape | newline_to_br }}
+
+          {%- if alert.link_url.value != blank and alert.link_text.value != blank -%}
+            <a href="{{ alert.link_url.value | escape }}" class="rm-alert__link">
+              {{ alert.link_text.value | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+    {%- endif -%}
+
+  {%- endfor -%}
+
+{%- endcapture -%}
+
+{%- assign alert_content = alert_content | strip -%}
+
+{%- if alert_content != blank -%}
+  <div class="rm-alerts">
+    {{ alert_content }}
+  </div>
+{%- endif -%}
