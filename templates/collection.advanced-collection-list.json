@@ -24,6 +24,18 @@
         "color_scheme": "scheme-2"
       }
     },
+    "custom_liquid_nVH4CK": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "{% render 'collection-alerts', collection: collection %}",
+        "color_scheme": "",
+        "padding_top": 2,
+        "padding_bottom": 2,
+        "padding_left": 2,
+        "padding_right": 2
+      }
+    },
     "product-grid": {
       "type": "collection-product-list",
       "custom_css": [
@@ -72,6 +84,7 @@
   },
   "order": [
     "banner",
+    "custom_liquid_nVH4CK",
     "product-grid",
     "collapsible_content_faq_P8N8E4"
   ]
