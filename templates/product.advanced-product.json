@@ -12,6 +12,12 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "custom_liquid_pkrrgf": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'product-alerts', product: product %}"
+          }
+        },
         "sku_ibtQ6p": {
           "type": "sku",
           "settings": {
@@ -136,6 +142,7 @@
         }
       },
       "block_order": [
+        "custom_liquid_pkrrgf",
         "sku_ibtQ6p",
         "title",
         "price",
