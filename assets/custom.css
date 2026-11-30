@@ -655,3 +655,143 @@ body:has(.rm-page-alerts--manual) .rm-page-alerts--fallback {
   font-size: 13px;
   padding: 10px 12px;
 }
+
+
+/* ========================================
+   RAPIDMATERIALS - SITEWIDE ALERT BANNERS
+   ======================================== */
+
+.rm-sitewide-alerts {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.rm-sitewide-alert {
+  width: 100%;
+  margin: 0;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.rm-sitewide-alert__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.rm-sitewide-alert__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.rm-sitewide-alert__icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.rm-sitewide-alert__message {
+  min-width: 0;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* Critical - Red */
+
+.rm-sitewide-alert--critical {
+  background-color: #991b1b;
+}
+
+/* Warning - Orange */
+
+.rm-sitewide-alert--warning {
+  background-color: #c2410c;
+}
+
+/* Information - Blue */
+
+.rm-sitewide-alert--information {
+  background-color: #245ba5;
+}
+
+/* Promotion - Green */
+
+.rm-sitewide-alert--promotion {
+  background-color: #166534;
+}
+
+/* Links */
+
+.rm-sitewide-alert__link,
+.rm-sitewide-alert__message a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rm-sitewide-alert__link {
+  margin-left: 5px;
+}
+
+/* Rich text formatting */
+
+.rm-sitewide-alert__message .metafield-rich_text_field {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.rm-sitewide-alert__message .metafield-rich_text_field p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.rm-sitewide-alert__message .metafield-rich_text_field p:only-child {
+  display: inline;
+}
+
+.rm-sitewide-alert__message strong {
+  font-weight: 700;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 749px) {
+
+  .rm-sitewide-alert {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .rm-sitewide-alert__inner {
+    gap: 6px;
+  }
+
+  .rm-sitewide-alert__icon,
+  .rm-sitewide-alert__icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+}
