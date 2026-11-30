@@ -485,17 +485,15 @@ body .mr {
 /* ========================================
    RAPIDMATERIALS - DYNAMIC PRODUCT / COLLECTION ALERTS
    ======================================== */
-
 .rm-alerts {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: auto 12px;
-  width: 100%;
+  margin: 0 auto;
+  width: calc(100% - 24px);
   max-width: 1200px;
+  box-sizing: border-box;
 }
-
-
 
 .rm-alert {
   display: flex;
