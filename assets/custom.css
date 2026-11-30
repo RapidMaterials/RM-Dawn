@@ -490,14 +490,11 @@ body .mr {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0 0 12px;
+  margin: auto 12px;
   width: 100%;
+  max-width: 1200px;
 }
 
-.rm-alerts--collection {
-  max-width: 1200px;
-  margin:0 auto;
-}
 
 
 .rm-alert {
