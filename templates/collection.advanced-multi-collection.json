@@ -42,13 +42,14 @@
     },
     "custom_liquid_fR3qEp": {
       "type": "custom-liquid",
+      "custom_css": [],
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
         "custom_liquid": "{% render 'collection-alerts', collection: collection %}",
         "color_scheme": "scheme-2",
         "padding_top": 2,
         "padding_bottom": 0,
-        "padding_left": 10,
+        "padding_left": 0,
         "padding_right": 0
       }
     },
