@@ -640,3 +640,18 @@ body:has(.rm-page-alerts--manual) .rm-page-alerts--fallback {
   }
 
 }
+
+
+/* Cart alerts */
+
+.rm-alerts--cart {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.rm-alerts--cart .rm-alert {
+  font-size: 13px;
+  padding: 10px 12px;
+}
