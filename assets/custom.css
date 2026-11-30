@@ -494,6 +494,17 @@ body .mr {
   max-width: 1200px;
   box-sizing: border-box;
 }
+.rm-alerts--product {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.rm-alerts--collection,
+.rm-alerts--page {
+  margin: 0 auto;
+}
 
 .rm-alert {
   display: flex;
@@ -592,7 +603,6 @@ body .mr {
    ======================================== */
 
 .rm-alerts--page {
-  margin: 0 auto;
   width: 100%;
   max-width: 1200px;
   box-sizing: border-box;
