@@ -494,6 +494,10 @@ body .mr {
   width: 100%;
 }
 
+.rm-alerts--collection {
+  margin: 0;
+}
+
 .rm-alert {
   display: flex;
   align-items: flex-start;
