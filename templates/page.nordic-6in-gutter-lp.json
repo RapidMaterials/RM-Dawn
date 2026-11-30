@@ -134,7 +134,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "{% render 'collection-alerts', collection: collection %}",
+        "custom_liquid": "{% render 'page-alerts', page: page %}",
         "color_scheme": "",
         "padding_top": 2,
         "padding_bottom": 2,
