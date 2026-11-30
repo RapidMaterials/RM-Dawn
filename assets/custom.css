@@ -483,7 +483,7 @@ body .mr {
 
 
 /* ========================================
-   RAPIDMATERIALS - DYNAMIC PRODUCT ALERTS
+   RAPIDMATERIALS - DYNAMIC PRODUCT / COLLECTION ALERTS
    ======================================== */
 
 .rm-alerts {
@@ -590,4 +590,47 @@ body .mr {
     font-size: 12px;
     gap: 8px;
   }
+}
+
+/* ========================================
+   RAPIDMATERIALS - INFORMATIONAL PAGE ALERTS
+   ======================================== */
+
+.rm-alerts--page {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rm-alerts--page .rm-alert {
+  font-size: 14px;
+  padding: 12px 16px;
+}
+
+/* Automatic fallback placement */
+
+.rm-page-alerts--fallback {
+  padding: 12px 5%;
+  box-sizing: border-box;
+}
+
+/* Hide automatic fallback when a manual alert exists */
+
+body:has(.rm-page-alerts--manual) .rm-page-alerts--fallback {
+  display: none !important;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 749px) {
+
+  .rm-page-alerts--fallback {
+    padding: 10px 15px;
+  }
+
+  .rm-alerts--page .rm-alert {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
 }
